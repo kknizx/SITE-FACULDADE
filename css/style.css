@@ -1,0 +1,377 @@
+/* ==========================================================================
+   VERDE INTERIOR — Folha de estilos principal
+   Loja virtual simplificada de plantas de interior
+   ========================================================================== */
+
+/* --- 1. TOKENS DE DESIGN ---------------------------------------------- */
+/* Sistema de cores e tipografia centralizado em variáveis CSS para manter
+   consistência visual em todas as páginas do site. */
+:root {
+  /* Paleta de cores: base clara + verdes, inspirada em estufas e viveiros */
+  --cor-fundo: #f5f6f2;          /* branco-sálvia, fundo geral */
+  --cor-fundo-alt: #eceee6;      /* variação de fundo para seções alternadas */
+  --cor-tinta: #1b2420;          /* quase-preto esverdeado, texto principal */
+  --cor-verde-mata: #2e3d33;     /* verde-floresta escuro, botões/destaques */
+  --cor-verde-musgo: #4b6355;    /* verde-musgo, títulos e ícones */
+  --cor-verde-suave: #8fa998;    /* verde-sálvia claro, detalhes e hover */
+  --cor-linha: #d8dad2;          /* cinza-esverdeado, bordas e divisores */
+  --cor-alerta: #a1462f;         /* terracota queimado, usado só em erros */
+
+  /* Tipografia: serifada com caráter para títulos + sans-serif utilitária */
+  --fonte-display: "Fraunces", "Georgia", serif;
+  --fonte-corpo: "Work Sans", "Segoe UI", sans-serif;
+  --fonte-etiqueta: "IBM Plex Mono", "Courier New", monospace;
+
+  /* Espaçamento e forma */
+  --raio-pequeno: 2px;
+  --raio-botao: 3px;
+  --largura-maxima: 1180px;
+  --transicao: 0.2s ease;
+}
+
+/* --- 2. RESET BÁSICO ---------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--cor-fundo);
+  color: var(--cor-tinta);
+  font-family: var(--fonte-corpo);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+h1, h2, h3, h4 {
+  font-family: var(--fonte-display);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+  color: var(--cor-verde-mata);
+}
+p { margin: 0 0 1em; }
+
+/* Foco visível para acessibilidade e navegação por teclado */
+a:focus-visible, button:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--cor-verde-musgo);
+  outline-offset: 3px;
+}
+
+/* Respeita preferência do usuário por menos animação */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+.container {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* --- 3. CABEÇALHO E NAVEGAÇÃO ------------------------------------------- */
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--cor-fundo);
+  border-bottom: 1px solid var(--cor-linha);
+}
+.cabecalho .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+}
+.logo {
+  font-family: var(--fonte-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.logo span { color: var(--cor-verde-suave); }
+
+.nav-principal { display: flex; align-items: center; gap: 32px; }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a {
+  font-size: 0.95rem;
+  padding: 4px 0;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--transicao), color var(--transicao);
+}
+.nav-links a:hover, .nav-links a[aria-current="page"] {
+  border-color: var(--cor-verde-musgo);
+  color: var(--cor-verde-musgo);
+}
+
+/* Ícone do carrinho com contador dinâmico (atualizado via JavaScript) */
+.carrinho-botao {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--fonte-etiqueta);
+  font-size: 0.8rem;
+  background: none;
+  border: 1px solid var(--cor-verde-mata);
+  border-radius: var(--raio-botao);
+  padding: 8px 12px;
+  cursor: pointer;
+  color: var(--cor-verde-mata);
+  transition: background var(--transicao), color var(--transicao);
+}
+.carrinho-botao:hover { background: var(--cor-verde-mata); color: #fff; }
+.carrinho-botao.piscar { animation: piscarCarrinho 0.4s ease; }
+@keyframes piscarCarrinho {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.15); background: var(--cor-verde-musgo); color: #fff; }
+  100% { transform: scale(1); }
+}
+
+/* Botão hambúrguer (somente mobile) */
+.menu-hamburguer {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+.menu-hamburguer span {
+  width: 22px;
+  height: 2px;
+  background: var(--cor-tinta);
+  transition: transform var(--transicao), opacity var(--transicao);
+}
+.menu-hamburguer.aberto span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-hamburguer.aberto span:nth-child(2) { opacity: 0; }
+.menu-hamburguer.aberto span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* --- 4. HERO / SEÇÃO PRINCIPAL ------------------------------------------ */
+.hero {
+  padding: 72px 0 88px;
+  border-bottom: 1px solid var(--cor-linha);
+}
+.hero .container {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+}
+.hero-etiqueta {
+  display: inline-block;
+  font-family: var(--fonte-etiqueta);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-verde-musgo);
+  border: 1px solid var(--cor-verde-suave);
+  border-radius: 20px;
+  padding: 4px 12px;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  max-width: 14ch;
+}
+.hero p.lead { font-size: 1.1rem; max-width: 44ch; color: var(--cor-verde-mata); }
+.hero-ilustracao svg { width: 100%; height: auto; }
+
+/* --- 5. BOTÕES ----------------------------------------------------------- */
+.botao {
+  display: inline-block;
+  font-family: var(--fonte-corpo);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 13px 26px;
+  border-radius: var(--raio-botao);
+  cursor: pointer;
+  border: 1px solid var(--cor-verde-mata);
+  transition: background var(--transicao), color var(--transicao), transform var(--transicao);
+}
+.botao-primario { background: var(--cor-verde-mata); color: #fff; }
+.botao-primario:hover { background: var(--cor-verde-musgo); border-color: var(--cor-verde-musgo); transform: translateY(-1px); }
+.botao-secundario { background: transparent; color: var(--cor-verde-mata); }
+.botao-secundario:hover { background: var(--cor-verde-mata); color: #fff; }
+
+/* --- 6. ETIQUETAS ESTILO "TAG DE VIVEIRO" (elemento assinatura) --------- */
+/* Réplica visual das etiquetas de cuidado presas aos vasos em floriculturas,
+   usada como elemento distintivo da identidade do site. */
+.etiqueta-cuidado {
+  font-family: var(--fonte-etiqueta);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--cor-verde-mata);
+  background: var(--cor-fundo-alt);
+  border: 1px dashed var(--cor-verde-suave);
+  border-radius: var(--raio-pequeno);
+  padding: 6px 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* --- 7. SEÇÕES GERAIS ---------------------------------------------------- */
+section { padding: 64px 0; }
+.secao-titulo { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 32px; flex-wrap: wrap; gap: 12px;}
+.secao-titulo h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 0; }
+.secao-titulo .ver-todos { font-size: 0.9rem; color: var(--cor-verde-musgo); border-bottom: 1px solid var(--cor-verde-suave); }
+
+/* --- 8. GRADE DE PRODUTOS ------------------------------------------------ */
+.grade-produtos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.cartao-produto {
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-pequeno);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: box-shadow var(--transicao), transform var(--transicao);
+}
+.cartao-produto:hover { box-shadow: 0 10px 24px rgba(27, 36, 32, 0.08); transform: translateY(-3px); }
+.cartao-produto .imagem-produto {
+  aspect-ratio: 4 / 3;
+  background: var(--cor-fundo-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.cartao-produto .imagem-produto svg { width: 100%; height: 100%; }
+.cartao-produto .info-produto { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.cartao-produto h3 { font-size: 1.1rem; margin: 0; }
+.cartao-produto .preco { font-family: var(--fonte-etiqueta); font-size: 1rem; color: var(--cor-verde-mata); }
+.cartao-produto .rodape-cartao { margin-top: auto; display: flex; gap: 10px; align-items: center; }
+.botao-adicionar {
+  font-family: var(--fonte-corpo);
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: var(--cor-verde-mata);
+  color: #fff;
+  border: none;
+  border-radius: var(--raio-botao);
+  padding: 9px 14px;
+  cursor: pointer;
+  flex: 1;
+  transition: background var(--transicao);
+}
+.botao-adicionar:hover { background: var(--cor-verde-musgo); }
+.botao-adicionar.adicionado { background: var(--cor-verde-suave); }
+
+/* --- 9. FILTROS DE CATEGORIA (catálogo) --------------------------------- */
+.filtros { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px; }
+.filtro-botao {
+  font-family: var(--fonte-etiqueta);
+  font-size: 0.78rem;
+  background: transparent;
+  border: 1px solid var(--cor-linha);
+  border-radius: 20px;
+  padding: 7px 16px;
+  cursor: pointer;
+  color: var(--cor-tinta);
+  transition: all var(--transicao);
+}
+.filtro-botao:hover { border-color: var(--cor-verde-musgo); }
+.filtro-botao.ativo { background: var(--cor-verde-mata); border-color: var(--cor-verde-mata); color: #fff; }
+
+/* --- 10. PÁGINA DE PRODUTO ----------------------------------------------- */
+.produto-detalhe .container { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.produto-galeria { background: var(--cor-fundo-alt); border-radius: var(--raio-pequeno); padding: 40px; }
+.produto-info .trilha { font-family: var(--fonte-etiqueta); font-size: 0.75rem; color: var(--cor-verde-musgo); margin-bottom: 18px; }
+.produto-info .preco-grande { font-family: var(--fonte-etiqueta); font-size: 1.6rem; margin: 14px 0 22px; }
+.etiquetas-cuidado-grade { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 26px 0; }
+
+/* --- 11. SOBRE / TIMELINE ------------------------------------------------- */
+.sobre-grade { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: center; }
+.marco { display: flex; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--cor-linha); }
+.marco:last-child { border-bottom: none; }
+.marco .ano { font-family: var(--fonte-etiqueta); color: var(--cor-verde-musgo); min-width: 52px; }
+
+/* --- 12. FORMULÁRIO DE CONTATO -------------------------------------------- */
+.formulario { max-width: 640px; }
+.campo { margin-bottom: 22px; }
+.campo label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+.campo input, .campo textarea, .campo select {
+  width: 100%;
+  font-family: var(--fonte-corpo);
+  font-size: 1rem;
+  padding: 12px 14px;
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-pequeno);
+  background: #fff;
+  color: var(--cor-tinta);
+}
+.campo textarea { resize: vertical; min-height: 120px; }
+.campo .erro-mensagem {
+  display: none;
+  color: var(--cor-alerta);
+  font-size: 0.8rem;
+  margin-top: 6px;
+}
+.campo.invalido input, .campo.invalido textarea, .campo.invalido select { border-color: var(--cor-alerta); }
+.campo.invalido .erro-mensagem { display: block; }
+.mensagem-sucesso {
+  display: none;
+  background: var(--cor-fundo-alt);
+  border: 1px solid var(--cor-verde-suave);
+  border-radius: var(--raio-pequeno);
+  padding: 16px 18px;
+  margin-bottom: 24px;
+  color: var(--cor-verde-mata);
+  font-weight: 600;
+}
+.mensagem-sucesso.visivel { display: block; }
+
+/* --- 13. RODAPÉ ------------------------------------------------------------ */
+.rodape { border-top: 1px solid var(--cor-linha); padding: 40px 0; margin-top: 40px; }
+.rodape .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+.rodape-colunas { display: flex; gap: 64px; flex-wrap: wrap; }
+.rodape-coluna h4 { font-size: 0.95rem; margin-bottom: 12px; }
+.rodape-coluna a, .rodape-coluna p { font-size: 0.88rem; color: var(--cor-verde-mata); display: block; margin-bottom: 6px; }
+.rodape-base { font-size: 0.8rem; color: var(--cor-verde-suave); margin-top: 28px; }
+
+/* --- 13b. ANIMAÇÃO DE ENTRADA AO ROLAR A PÁGINA -------------------------- */
+.revelar-ao-rolar { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.revelar-ao-rolar.visivel-rolar { opacity: 1; transform: translateY(0); }
+
+/* --- 14. RESPONSIVIDADE ---------------------------------------------------- */
+@media (max-width: 860px) {
+  .hero .container { grid-template-columns: 1fr; }
+  .hero-ilustracao { order: -1; max-width: 260px; margin: 0 auto; }
+  .produto-detalhe .container { grid-template-columns: 1fr; }
+  .sobre-grade { grid-template-columns: 1fr; }
+  .grade-produtos { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 700px) {
+  .menu-hamburguer { display: flex; }
+  .nav-links {
+    position: fixed;
+    top: 76px;
+    left: 0;
+    right: 0;
+    background: var(--cor-fundo);
+    border-bottom: 1px solid var(--cor-linha);
+    flex-direction: column;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transicao);
+  }
+  .nav-links.aberto { max-height: 320px; }
+  .nav-links a { padding: 16px 24px; width: 100%; border-bottom: 1px solid var(--cor-linha); }
+  .rodape-colunas { gap: 32px; }
+}
+
+@media (max-width: 520px) {
+  .grade-produtos { grid-template-columns: 1fr; }
+  .etiquetas-cuidado-grade { grid-template-columns: 1fr; }
+}
