@@ -6,6 +6,8 @@ Loja fictícia de plantas de interior para quem está começando. Nasceu como tr
 
 > Nenhum pagamento é cobrado e nada é entregue: o pagamento é uma simulação.
 
+**[Abrir a demonstração](https://kknizx.github.io/SITE-FACULDADE/)**: a loja inteira no navegador, com dados de exemplo. Em **Entrar**, um clique abre como cliente ou como administrador.
+
 ## O que tem
 
 - **Loja:** catálogo com busca, filtros por luz, categoria e pets, página de cada planta com a etiqueta de cuidado
@@ -46,6 +48,7 @@ src/rotas-*.js      API da loja e do painel
 src/loja.js         preços, frete, estoque e pedidos
 src/auth.js         senhas e sessões
 src/schema.sql      tabelas do banco
+demo/               demonstração sem servidor, usada no GitHub Pages
 testes/             testes da loja (npm test)
 ```
 
