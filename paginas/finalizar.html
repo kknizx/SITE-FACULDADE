@@ -1,0 +1,22 @@
+<section class="container topo-pagina"><h1>Finalizar pedido</h1></section>
+<section class="container finalizar" data-finalizar>
+  <form id="form-pedido" class="formulario" novalidate>
+    <fieldset><legend>Quem recebe</legend><div class="campos">
+      <div class="campo"><label for="p-nome">Nome completo</label><input id="p-nome" name="nome" autocomplete="name" maxlength="80"></div>
+      <div class="campo"><label for="p-tel">Telefone com DDD</label><input id="p-tel" name="telefone" type="tel" autocomplete="tel" maxlength="20"></div></div></fieldset>
+    <fieldset><legend>Endereço de entrega</legend><div class="campos">
+      <div class="campo"><label for="p-cep">CEP</label><input id="p-cep" name="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9"></div>
+      <div class="campo"><label for="p-rua">Rua</label><input id="p-rua" name="rua" autocomplete="address-line1" maxlength="120"></div>
+      <div class="campo"><label for="p-num">Número</label><input id="p-num" name="numero" maxlength="12"></div>
+      <div class="campo"><label for="p-comp">Complemento (opcional)</label><input id="p-comp" name="complemento" autocomplete="address-line2" maxlength="60"></div>
+      <div class="campo"><label for="p-bairro">Bairro</label><input id="p-bairro" name="bairro" maxlength="80"></div>
+      <div class="campo"><label for="p-cidade">Cidade</label><input id="p-cidade" name="cidade" autocomplete="address-level2" maxlength="80"></div>
+      <div class="campo"><label for="p-uf">Estado</label><select id="p-uf" name="uf" autocomplete="address-level1"><option value="">UF</option></select></div></div></fieldset>
+    <fieldset><legend>Pagamento</legend>
+      <label class="opcao"><input type="radio" name="pagamento" value="pix" checked><span><b>Pix</b>Simulação, nada é cobrado</span></label>
+      <label class="opcao"><input type="radio" name="pagamento" value="cartao"><span><b>Cartão na entrega</b>Simulação, não pedimos os dados do cartão</span></label></fieldset>
+    <p class="erro-geral" role="alert"></p>
+    <button class="botao botao-primario largo">Confirmar pedido</button>
+  </form>
+  <aside class="resumo" data-resumo></aside>
+</section>

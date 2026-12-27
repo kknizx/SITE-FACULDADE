@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Painel | Verde Interior</title>
+<link rel="icon" href="/imagens/marca.svg" type="image/svg+xml"><script src="/js/tema.js"></script><link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/admin.css"></head>
+<body class="painel">
+<aside class="lateral">
+  <a href="/" class="logo">Verde<span>Interior</span></a>
+  <nav aria-label="Painel">
+    <a href="#resumo">Resumo</a><a href="#pedidos">Pedidos <b data-n="preparar" hidden></b></a><a href="#plantas">Plantas</a><a href="#clientes">Clientes</a><a href="#mensagens">Mensagens <b data-n="mensagens" hidden></b></a>
+  </nav>
+  <div class="lateral-fim"><button type="button" data-tema>Mudar tema</button><a href="/">Ver a loja</a><button type="button" data-sair>Sair</button></div>
+</aside>
+<main id="tela" tabindex="-1"><p>Abrindo o painel…</p></main>
+
+<dialog class="editor" id="editor" aria-labelledby="editor-titulo"><form class="formulario" novalidate>
+  <div class="gaveta-topo"><h2 id="editor-titulo">Nova planta</h2><button class="icone" type="button" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="editor-corpo">
+    <div class="campo"><span class="rotulo">Fotos <small>A primeira é a capa. Até 6.</small></span><div class="fotos" data-fotos></div></div>
+    <div class="campo"><label for="f-nome">Nome</label><input id="f-nome" name="nome" maxlength="80"></div>
+    <div class="campo"><label for="f-cient">Nome científico (opcional)</label><input id="f-cient" name="cientifico" maxlength="80"></div>
+    <div class="tres">
+      <div class="campo"><label for="f-preco">Preço (R$)</label><input id="f-preco" name="preco" inputmode="decimal"></div>
+      <div class="campo"><label for="f-antigo">Preço anterior</label><input id="f-antigo" name="preco_antigo" inputmode="decimal"></div>
+      <div class="campo"><label for="f-est">Estoque</label><input id="f-est" name="estoque" inputmode="numeric"></div>
+      <div class="campo"><label for="f-cat">Categoria</label><select id="f-cat" name="categoria"><option value="folhagem">Folhagem</option><option value="suculentas">Suculentas e cactos</option><option value="trepadeiras">Trepadeiras</option></select></div>
+      <div class="campo"><label for="f-luz">Luz</label><select id="f-luz" name="luz"><option value="baixa">Pouca luz</option><option value="indireta">Indireta</option><option value="direta">Sol direto</option></select></div>
+      <div class="campo"><label for="f-agua">Rega</label><select id="f-agua" name="agua"><option value="semanal">Semanal</option><option value="quinzenal">Quinzenal</option><option value="mensal">Mensal</option></select></div>
+      <div class="campo"><label for="f-dif">Dificuldade</label><select id="f-dif" name="dificuldade"><option>Fácil</option><option>Média</option><option>Exigente</option></select></div>
+      <div class="campo"><label for="f-alt">Altura adulta</label><input id="f-alt" name="altura" maxlength="40"></div>
+    </div>
+    <div class="campo"><label for="f-desc">Descrição</label><textarea id="f-desc" name="descricao" maxlength="1500"></textarea></div>
+    <div class="campo"><label for="f-dicas">Dicas de cuidado</label><textarea id="f-dicas" name="dicas"></textarea><small>Uma dica por linha.</small></div>
+    <label class="marcar"><input type="checkbox" name="pet"><span>Segura para cães e gatos</span></label>
+    <label class="marcar"><input type="checkbox" name="destaque"><span>Destaque na página inicial</span></label>
+    <label class="marcar"><input type="checkbox" name="ativo"><span>Visível na loja</span></label>
+  </div>
+  <div class="editor-fim"><p class="erro-geral" role="alert"></p><button class="botao botao-primario">Salvar planta</button><button class="link" type="button" data-excluir>Excluir</button></div>
+</form></dialog>
+<div class="aviso" role="status" aria-live="polite"></div>
+<script src="/js/admin.js"></script>
+</body></html>

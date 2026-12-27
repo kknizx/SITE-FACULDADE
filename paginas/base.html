@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITULO}}</title>
+<meta name="description" content="{{DESCRICAO}}">
+<meta name="robots" content="{{ROBOS}}">
+<meta property="og:title" content="{{TITULO}}">
+<meta property="og:description" content="{{DESCRICAO}}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="{{FOTO}}">
+<link rel="canonical" href="{{URL}}">
+<link rel="icon" href="/imagens/marca.svg" type="image/svg+xml">
+<link rel="preload" href="/fontes/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/js/tema.js"></script>
+<link rel="stylesheet" href="/css/style.css">
+{{EXTRA}}
+</head>
+<body class="pagina-{{PAGINA}}">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ==================== CABEÇALHO ==================== -->
+<header class="cabecalho">
+  <div class="container">
+    <a href="/" class="logo">Verde<span>Interior</span></a>
+    <nav class="nav-links" id="menu" aria-label="Navegação principal">
+      <a href="/">Início</a>
+      <a href="/catalogo">Catálogo</a>
+      <a href="/sobre">Sobre</a>
+      <a href="/contato">Contato</a>
+      <a href="{{CONTA_LINK}}" class="so-celular">{{CONTA}}</a>
+    </nav>
+    <div class="acoes">
+      <button class="icone tema-botao" type="button" aria-label="Modo escuro" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4M7 13a5 5 0 0 1 10 0ZM5 13h14M10.2 16a1.9 1.9 0 0 0 3.6 0"/><path class="raios" d="M12 20v2M7.5 18.5 6 20M16.500 18.500 18 20"/></svg>
+      </button>
+      <a href="{{CONTA_LINK}}" class="conta-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.400 3.600-6.500 8-6.500s7.400 2.100 8 6.500"/></svg><span>{{CONTA}}</span>
+      </a>
+      <button class="icone carrinho-botao" type="button" aria-label="Abrir carrinho">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.200 12.500H6.200ZM8.500 8a3.500 3.500 0 0 1 7 0"/></svg>
+        <span class="contador" data-carrinho-contador hidden>0</span>
+      </button>
+      <button class="menu-hamburguer" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+{{CONTEUDO}}
+</main>
+
+<!-- ==================== RODAPÉ ==================== -->
+<footer class="rodape">
+  <div class="container rodape-grade">
+    <div>
+      <a href="/" class="logo">Verde<span>Interior</span></a>
+      <p>Plantas de interior para quem está começando, com etiquetas de cuidado simples.</p>
+    </div>
+    <div><h2>Navegação</h2><a href="/catalogo">Catálogo</a><a href="/sobre">Sobre nós</a><a href="/contato">Contato</a><a href="/conta">Meus pedidos</a></div>
+    <div><h2>Atendimento</h2><p>contato@verdeinterior.com.br</p><p>Seg. a sex., 9h às 18h</p></div>
+  </div>
+  <p class="container rodape-base">© {{ANO}} Verde Interior. Loja fictícia, criada como projeto acadêmico da disciplina de Programação Front-End: nenhum pagamento é cobrado e nada é entregue. Fotos: Unsplash.</p>
+</footer>
+
+<!-- ==================== CARRINHO ==================== -->
+<dialog class="gaveta" id="carrinho" aria-labelledby="carrinho-titulo">
+  <div class="gaveta-topo"><h2 id="carrinho-titulo">Carrinho</h2><button class="icone" type="button" data-fechar aria-label="Fechar carrinho"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="gaveta-corpo" data-carrinho-corpo></div>
+</dialog>
+<div class="aviso" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="dados">{{DADOS}}</script>
+<script src="/js/script.js" defer></script>
+<script src="/js/conta.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<section class="container duas-colunas topo-pagina">
+  <div><h1>Fale com a gente</h1><p class="lead">Dúvidas sobre cuidados, trocas ou entregas? Respondemos em até 2 dias úteis.</p><p>contato@verdeinterior.com.br<br>Seg. a sex., 9h às 18h</p></div>
+  <form id="formulario-contato" class="formulario" novalidate>
+    <div class="mensagem-sucesso" role="status" tabindex="-1" hidden>Mensagem enviada. Obrigado, em breve a gente responde.</div>
+    <div class="campo"><label for="nome">Nome completo</label><input id="nome" name="nome" autocomplete="name" maxlength="80"><span class="erro-mensagem" id="e-nome"></span></div>
+    <div class="campo"><label for="email">E-mail</label><input type="email" id="email" name="email" autocomplete="email" maxlength="120"><span class="erro-mensagem" id="e-email"></span></div>
+    <div class="campo"><label for="assunto">Assunto</label><select id="assunto" name="assunto"><option value="">Selecione um assunto</option><option value="duvida">Dúvida sobre cuidados</option><option value="troca">Troca ou devolução</option><option value="entrega">Entrega e prazos</option><option value="parceria">Parcerias</option></select><span class="erro-mensagem" id="e-assunto"></span></div>
+    <div class="campo"><label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" rows="5" maxlength="2000"></textarea><span class="erro-mensagem" id="e-mensagem"></span></div>
+    <p class="erro-geral" role="alert"></p>
+    <button type="submit" class="botao botao-primario">Enviar mensagem</button>
+  </form>
+</section>

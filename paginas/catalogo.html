@@ -1,0 +1,19 @@
+<section class="container topo-pagina"><h1>Catálogo</h1><p class="lead">Filtre pela luz que você tem em casa, e não só pela planta mais bonita.</p></section>
+<section class="container">
+  <form class="filtros" data-filtros role="search">
+    <div class="filtros-categorias" role="group" aria-label="Categoria">
+      <label><input type="radio" name="categoria" value="" checked><span>Todas</span></label>
+      <label><input type="radio" name="categoria" value="folhagem"><span>Folhagem</span></label>
+      <label><input type="radio" name="categoria" value="suculentas"><span>Suculentas e cactos</span></label>
+      <label><input type="radio" name="categoria" value="trepadeiras"><span>Trepadeiras</span></label>
+    </div>
+    <div class="filtros-linha">
+      <input type="search" name="busca" placeholder="Buscar planta" aria-label="Buscar planta">
+      <select name="luz" aria-label="Luz"><option value="">Qualquer luz</option><option value="baixa">Pouca luz</option><option value="indireta">Luz indireta</option><option value="direta">Sol direto</option></select>
+      <select name="ordem" aria-label="Ordenar"><option value="">Mais procuradas</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="nome">Nome, de A a Z</option></select>
+      <label class="marcar"><input type="checkbox" name="pet" value="1"><span>Segura para pets</span></label>
+    </div>
+  </form>
+  <p class="contagem" data-contagem role="status"></p>
+  <div class="grade-produtos" data-grade></div>
+</section>

@@ -1,0 +1,15 @@
+<section class="container topo-pagina conta-topo"><h1 data-ola>Minha conta</h1><button class="botao botao-secundario" type="button" data-sair>Sair da conta</button></section>
+<section class="container conta-grade">
+  <div><h2>Meus pedidos</h2><div data-pedidos><p>Carregando seus pedidos…</p></div></div>
+  <aside>
+    <form id="form-dados" class="formulario"><h2>Meus dados</h2>
+      <div class="campo"><label for="d-nome">Nome completo</label><input id="d-nome" name="nome" autocomplete="name" maxlength="80"></div>
+      <div class="campo"><label for="d-email">E-mail</label><input id="d-email" disabled></div>
+      <div class="campo"><label for="d-tel">Telefone com DDD</label><input id="d-tel" name="telefone" type="tel" autocomplete="tel" maxlength="20"></div>
+      <p class="erro-geral" role="alert"></p><button class="botao botao-secundario">Salvar dados</button></form>
+    <form id="form-senha" class="formulario"><h2>Trocar senha</h2>
+      <div class="campo"><label for="s-atual">Senha atual</label><input id="s-atual" name="atual" type="password" autocomplete="current-password"></div>
+      <div class="campo"><label for="s-nova">Senha nova</label><input id="s-nova" name="nova" type="password" autocomplete="new-password"><small>Pelo menos 8 caracteres, com letras e números.</small></div>
+      <p class="erro-geral" role="alert"></p><button class="botao botao-secundario">Trocar senha</button></form>
+  </aside>
+</section>

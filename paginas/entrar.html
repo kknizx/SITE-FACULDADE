@@ -1,0 +1,22 @@
+<section class="entrar">
+  <img src="/imagens/plantas/monstera-3.webp" alt="" width="900" height="1125">
+  <div class="entrar-caixa">
+    <form id="form-entrar" class="formulario" novalidate>
+      <h1>Entrar</h1>
+      <div class="campo"><label for="l-email">E-mail</label><input type="email" id="l-email" name="email" autocomplete="username" required></div>
+      <div class="campo"><label for="l-senha">Senha</label><input type="password" id="l-senha" name="senha" autocomplete="current-password" required></div>
+      <p class="erro-geral" role="alert"></p>
+      <button class="botao botao-primario largo">Entrar</button>
+      <p class="trocar">Primeira vez aqui? <button type="button" data-trocar>Criar conta</button></p>
+    </form>
+    <form id="form-cadastro" class="formulario" novalidate hidden>
+      <h1>Criar conta</h1>
+      <div class="campo"><label for="c-nome">Nome completo</label><input id="c-nome" name="nome" autocomplete="name" maxlength="80" required></div>
+      <div class="campo"><label for="c-email">E-mail</label><input type="email" id="c-email" name="email" autocomplete="username" maxlength="120" required></div>
+      <div class="campo"><label for="c-senha">Senha</label><input type="password" id="c-senha" name="senha" autocomplete="new-password" aria-describedby="c-dica" required><small id="c-dica">Pelo menos 8 caracteres, com letras e números.</small></div>
+      <p class="erro-geral" role="alert"></p>
+      <button class="botao botao-primario largo">Criar conta</button>
+      <p class="trocar">Já tem conta? <button type="button" data-trocar>Entrar</button></p>
+    </form>
+  </div>
+</section>

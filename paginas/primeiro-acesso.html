@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Primeiro acesso | Verde Interior</title>
+<link rel="icon" href="/imagens/marca.svg" type="image/svg+xml"><script src="/js/tema.js"></script><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<main class="entrar"><img src="/imagens/plantas/monstera-3.webp" alt="" width="900" height="1125"><div class="entrar-caixa">
+  <form id="form-primeiro" class="formulario" novalidate>
+    <h1>Primeiro acesso</h1>
+    <p>Crie o administrador da loja. Esta tela some depois disso.</p>
+    <div class="campo"><label for="codigo">Código de configuração</label><input id="codigo" name="codigo" type="password" autocomplete="off"><small>É o SETUP_TOKEN que você definiu na hospedagem.</small></div>
+    <div class="campo"><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name"></div>
+    <div class="campo"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="username"></div>
+    <div class="campo"><label for="senha">Senha</label><input id="senha" name="senha" type="password" autocomplete="new-password"><small>Pelo menos 8 caracteres, com letras e números.</small></div>
+    <p class="erro-geral" role="alert"></p><button class="botao botao-primario largo">Criar administrador</button>
+  </form></div></main>
+<script src="/js/primeiro-acesso.js"></script>
+</body></html>
