@@ -17,43 +17,37 @@
 </section>
 
 <section class="encontre" id="encontre">
-  <div class="container encontre-grade">
-    <form class="encontre-perguntas">
-      <h2>Qual planta aguenta a sua casa?</h2>
-      <fieldset><legend>Como é a luz do lugar?</legend>
-        <label><input type="radio" name="luz" value="baixa"><span>Pouca luz</span></label>
-        <label><input type="radio" name="luz" value="indireta" checked><span>Claro, sem sol</span></label>
-        <label><input type="radio" name="luz" value="direta"><span>Sol na janela</span></label></fieldset>
-      <fieldset><legend>De quanto em quanto tempo você lembra de regar?</legend>
-        <label><input type="radio" name="agua" value="semanal" checked><span>Toda semana</span></label>
-        <label><input type="radio" name="agua" value="quinzenal"><span>A cada 15 dias</span></label>
-        <label><input type="radio" name="agua" value="mensal"><span>Quando dá</span></label></fieldset>
-      <fieldset><legend>Tem cachorro ou gato em casa?</legend>
-        <label><input type="radio" name="pet" value="nao" checked><span>Não</span></label>
-        <label><input type="radio" name="pet" value="sim"><span>Sim</span></label></fieldset>
-    </form>
-    <div class="encontre-resultado" aria-live="polite"></div>
-  </div>
+  <form class="encontre-perguntas">
+    <h2>Qual planta aguenta a sua casa?</h2>
+    <fieldset><legend>Como é a luz do lugar?</legend><div class="escolha">
+      <label><input type="radio" name="luz" value="baixa"><span>Pouca luz</span></label>
+      <label><input type="radio" name="luz" value="indireta" checked><span>Claro, sem sol</span></label>
+      <label><input type="radio" name="luz" value="direta"><span>Sol na janela</span></label></div></fieldset>
+    <fieldset><legend>De quanto em quanto tempo você lembra de regar?</legend><div class="escolha">
+      <label><input type="radio" name="agua" value="semanal" checked><span>Toda semana</span></label>
+      <label><input type="radio" name="agua" value="quinzenal"><span>A cada 15 dias</span></label>
+      <label><input type="radio" name="agua" value="mensal"><span>Quando dá</span></label></div></fieldset>
+    <fieldset><legend>Tem cachorro ou gato em casa?</legend><div class="escolha">
+      <label><input type="radio" name="pet" value="nao" checked><span>Não</span></label>
+      <label><input type="radio" name="pet" value="sim"><span>Sim</span></label></div></fieldset>
+    <div class="combinam"><p role="status" data-combinam></p><div class="combinam-fotos" data-opcoes></div></div>
+  </form>
+  <div class="ideal" data-ideal></div>
 </section>
 
-<section class="crescer container" data-crescer>
-  <div class="crescer-planta" aria-hidden="true">
-    <!-- A ilustração original do projeto, agora crescendo conforme a página rola -->
-    <svg viewBox="0 0 320 340">
-      <ellipse class="sombra" cx="160" cy="312" rx="70" ry="7"/>
-      <path class="haste" pathLength="1" style="--i:0" d="M160 230C160 150 160 110 160 60"/>
-      <path class="haste" pathLength="1" style="--i:1" d="M160 230C150 170 100 150 70 100"/>
-      <path class="haste" pathLength="1" style="--i:2" d="M160 230C165 160 210 140 240 90"/>
-      <path class="folha escura" style="--i:0;transform-origin:160px 60px" d="M160 60C148 46 148 24 165 12C182 24 180 48 160 60Z"/>
-      <path class="folha" style="--i:1;transform-origin:70px 100px" d="M70 100C60 90 60 70 75 60C90 70 90 95 70 100Z"/>
-      <path class="folha" style="--i:2;transform-origin:240px 90px" d="M240 90C250 78 250 58 233 48C218 60 220 82 240 90Z"/>
-      <path class="vaso" d="M110 230L130 310H190L210 230Z"/>
-    </svg>
-  </div>
-  <div class="crescer-texto">
-    <h2>O que acompanha cada planta</h2>
-    <div class="passo"><h3>Etiqueta de cuidado</h3><p>Presa ao vaso, como nos viveiros. Diz quanta luz ela quer, de quanto em quanto tempo regar e se é fácil de verdade.</p></div>
-    <div class="passo"><h3>Embalagem segura</h3><p>O vaso viaja travado na caixa, para o transporte não machucar as raízes.</p></div>
-    <div class="passo"><h3>Suporte por 30 dias</h3><p>Folha amarela? Terra que não seca? Escreva pelo <a href="/contato">contato</a> e a gente ajuda a salvar.</p></div>
-  </div>
+<section class="container secao acompanha">
+  <h2>O que acompanha cada planta</h2>
+  <article class="acompanha-grande">
+    <div class="acompanha-foto"><img src="/imagens/cuidado.webp" alt="Antúrio de folhas grandes em um vaso branco" loading="lazy" width="1300" height="1603">
+      <div class="etiqueta" aria-hidden="true"><dl><div><dt>Luz</dt><dd>indireta</dd></div><div><dt>Água</dt><dd>semanal</dd></div><div><dt>Nível</dt><dd>fácil</dd></div></dl></div></div>
+    <h3>Etiqueta de cuidado</h3><p>Presa ao vaso, como nos viveiros. Diz quanta luz ela quer, de quanto em quanto tempo regar e se é fácil de verdade.</p>
+  </article>
+  <article>
+    <div class="acompanha-foto"><img src="/imagens/caixa.webp" alt="Caixa de papelão fechada" loading="lazy" width="1300" height="867"></div>
+    <h3>Embalagem segura</h3><p>O vaso viaja travado na caixa, para o transporte não machucar as raízes.</p>
+  </article>
+  <article>
+    <div class="acompanha-foto"><img src="/imagens/broto.webp" alt="Broto com duas folhas verdes" loading="lazy" width="1300" height="867"></div>
+    <h3>Suporte por 30 dias</h3><p>Folha amarela? Terra que não seca? Escreva pelo <a href="/contato">contato</a> e a gente ajuda a salvar.</p>
+  </article>
 </section>

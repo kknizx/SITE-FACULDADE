@@ -181,40 +181,46 @@ function cartao(p) {
     ${p.max ? `<button class="cartao-mais" type="button" data-adicionar="${p.id}" aria-label="Adicionar ${esc(p.nome)} ao carrinho"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>` : ""}</div>
     <h3><a href="/produto/${esc(p.slug)}">${esc(p.nome)}</a></h3><p>${LUZ[p.luz]}, ${REGA[p.agua].toLowerCase()}</p>${precoHtml(p)}</article>`;
 }
+const etiquetaHtml = (p) => `<aside class="etiqueta" aria-label="Etiqueta de cuidado"><dl>
+        <div><dt>Luz</dt><dd>${{ baixa: "pouca", indireta: "indireta", direta: "sol direto" }[p.luz]}</dd></div><div><dt>Água</dt><dd>${esc(p.agua)}</dd></div>
+        <div><dt>Nível</dt><dd>${esc(p.dificuldade.toLowerCase())}</dd></div>${p.altura ? `<div><dt>Altura</dt><dd>${esc(p.altura)}</dd></div>` : ""}<div><dt>Pets</dt><dd>${p.pet ? "segura" : "manter longe"}</dd></div></dl></aside>`;
 function iniciarInicio() {
   const destaques = $("[data-destaques]");
   if (!destaques) return;
   destaques.innerHTML = Verde.produtos.slice(0, 4).map(cartao).join("");
 
-  // Encontre a sua: três respostas, até três plantas
-  const form = $(".encontre-perguntas"), saida = $(".encontre-resultado");
+  // Encontre a sua: três respostas, uma planta em destaque e até duas alternativas
+  const form = $(".encontre-perguntas"), ideal = $("[data-ideal]"), opcoes = $("[data-opcoes]");
   const rega = { semanal: 1, quinzenal: 2, mensal: 3 };
+  const semFoto = (p) => /\.svg$/.test(p.imagens[0] || ".svg");
+  let achadas = [];
   const procurar = () => {
     const r = Object.fromEntries(new FormData(form));
     const notas = Verde.produtos.filter((p) => p.max && (r.pet === "nao" || p.pet)).map((p) => {
       const luz = p.luz === r.luz ? 0 : r.luz === "indireta" && p.luz === "baixa" ? 1 : 10;
       return { p, nota: luz + Math.max(0, rega[r.agua] - rega[p.agua]) * 10 };
-    }).sort((a, b) => a.nota - b.nota);
-    const certas = notas.filter((x) => x.nota < 10).slice(0, 3), achadas = certas.length ? certas : notas.slice(0, 1);
-    saida.innerHTML = !achadas.length ? "<p>Nenhuma planta disponível agora com esse perfil.</p>" :
-      `<p>${certas.length ? (certas.length === 1 ? "Uma planta combina com você:" : "Estas combinam com você:") : "Nenhuma combina com tudo. Esta é a que chega mais perto:"}</p>` +
-      achadas.map(({ p }) => `<a class="achada" href="/produto/${esc(p.slug)}"><img src="${esc(p.imagens[0] || "/imagens/marca.svg")}" alt=""><span>${esc(p.nome)}<small>${reais(p.preco)}</small></span></a>`).join("");
+    }).sort((a, b) => a.nota - b.nota || semFoto(a.p) - semFoto(b.p));
+    const certas = notas.filter((x) => x.nota < 10).slice(0, 3);
+    achadas = (certas.length ? certas : notas.slice(0, 1)).map((x) => x.p);
+    $("[data-combinam]").textContent = !achadas.length ? "Nenhuma planta disponível agora com esse perfil." : !certas.length ? "Nenhuma combina com tudo. Esta é a que chega mais perto:" : certas.length === 1 ? "Uma planta combina com você:" : `${certas.length} plantas combinam com você:`;
+    opcoes.innerHTML = achadas.map((p) => `<button type="button" data-ver="${p.id}"><img src="${esc(p.imagens[0] || "/imagens/marca.svg")}" alt=""><span>${esc(p.nome.replace(/ \(.*/, ""))}</span></button>`).join("");
+    mostrar(achadas[0]);
   };
+  // troca a foto grande com uma passagem suave; a anterior fica embaixo até a nova cobrir
+  const mostrar = (p) => {
+    $$("[data-ver]", opcoes).forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.ver) === p?.id));
+    if (!p) { ideal.innerHTML = ""; return; }
+    if (ideal.dataset.id === String(p.id) && ideal.children.length) return;
+    ideal.dataset.id = p.id;
+    const antes = $(".ideal-foto:last-of-type", ideal);
+    ideal.innerHTML = `<img class="ideal-foto" src="${esc(p.imagens[0] || "/imagens/marca.svg")}" alt="${esc(p.nome)}">${etiquetaHtml(p)}
+      <div class="ideal-ficha"><div><h3><a href="/produto/${esc(p.slug)}">${esc(p.nome)}</a></h3><p>${reais(p.preco)}</p></div><button class="botao botao-claro" type="button" data-adicionar="${p.id}">Adicionar ao carrinho</button></div>`;
+    if (antes) { antes.alt = ""; ideal.prepend(antes); }
+  };
+  opcoes.addEventListener("click", (e) => { const b = e.target.closest("[data-ver]"); if (b) mostrar(achadas.find((p) => p.id === Number(b.dataset.ver))); });
   form.addEventListener("change", procurar);
   form.addEventListener("submit", (e) => e.preventDefault());
   procurar();
-
-  // A planta cresce conforme a página rola
-  const secao = $("[data-crescer]");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  let pedido = 0;
-  const crescer = () => {
-    pedido = 0;
-    const r = secao.getBoundingClientRect();
-    secao.style.setProperty("--cresce", Math.max(0, Math.min(1, (innerHeight * 0.75 - r.top) / (r.height * 0.9))).toFixed(3));
-  };
-  addEventListener("scroll", () => { pedido ||= requestAnimationFrame(crescer); }, { passive: true });
-  crescer();
 }
 
 /* --------------- 5. CATÁLOGO COM FILTROS --------------- */
@@ -251,9 +257,7 @@ function iniciarProduto() {
   let q = 1;
   const fotos = p.imagens.length ? p.imagens : ["/imagens/marca.svg"];
   alvo.innerHTML = `<div class="galeria"><img class="galeria-foto" src="${esc(fotos[0])}" alt="${esc(p.nome)}" width="900" height="1125">
-      <div class="galeria-recorte"><aside class="etiqueta" aria-label="Etiqueta de cuidado"><dl>
-        <div><dt>Luz</dt><dd>${{ baixa: "pouca", indireta: "indireta", direta: "sol direto" }[p.luz]}</dd></div><div><dt>Água</dt><dd>${esc(p.agua)}</dd></div>
-        <div><dt>Nível</dt><dd>${esc(p.dificuldade.toLowerCase())}</dd></div>${p.altura ? `<div><dt>Altura</dt><dd>${esc(p.altura)}</dd></div>` : ""}<div><dt>Pets</dt><dd>${p.pet ? "segura" : "manter longe"}</dd></div></dl></aside></div>
+      <div class="galeria-recorte">${etiquetaHtml(p)}</div>
       ${fotos.length > 1 ? `<div class="miniaturas">${fotos.map((f, i) => `<button type="button" data-foto="${esc(f)}" aria-current="${!i}" aria-label="Foto ${i + 1}"><img src="${esc(f)}" alt=""></button>`).join("")}</div>` : ""}</div>
     <div class="produto-info"><p class="trilha"><a href="/catalogo">Catálogo</a> / <a href="/catalogo?categoria=${esc(p.categoria)}">${CATEGORIA[p.categoria]}</a></p>
       <h1>${esc(p.nome)}</h1>${p.cientifico ? `<p class="cientifico">${esc(p.cientifico)}</p>` : ""}${precoHtml(p)}<p>${esc(p.descricao)}</p>
