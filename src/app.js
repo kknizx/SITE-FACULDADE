@@ -77,6 +77,7 @@ async function pagina(req, res, nome, { titulo, descricao = '', dados = {}, stat
     TITULO: esc(titulo), DESCRICAO: esc(descricao), PAGINA: nome, URL: esc(base(req) + req.path), FOTO: esc(base(req) + foto),
     ROBOS: indexar ? 'index, follow' : 'noindex', DADOS: json(d), EXTRA: extra, CONTEUDO: ler(nome),
     CONTA: u ? esc(u.nome.split(' ')[0]) : 'Entrar', CONTA_LINK: u ? (u.papel === 'admin' ? '/admin' : '/conta') : '/entrar', ANO: new Date().getFullYear(),
+    FRETE_GRATIS: `R$ ${loja.LOJA.freteGratis}`,
   };
   res.status(status).set('Cache-Control', 'no-store').type('html').send(ler('base').replace(/\{\{(\w+)\}\}/g, (_m, k) => troca[k] ?? ''));
 }

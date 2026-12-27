@@ -1,7 +1,7 @@
 /* VERDE INTERIOR — painel. Usa os mesmos tokens de style.css. */
 .painel { display: grid; grid-template-columns: 232px 1fr; min-height: 100vh; }
 .lateral { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; padding: 28px 16px 20px; background: #16291f; color: #dbe5da; }
-.lateral .logo { padding: 0 12px 30px; color: #f5f6f2; } .lateral .logo span { color: #8fb29d; }
+.lateral { --folha: #c9dd74; } .lateral .logo { padding: 0 12px 30px; color: #f5f6f2; }
 .lateral nav { display: grid; gap: 2px; }
 .lateral nav a, .lateral-fim > * { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--raio); text-decoration: none; border: 0; background: none; color: inherit; text-align: left; }
 .lateral nav a:hover, .lateral-fim > :hover { background: rgb(255 255 255 / .07); }
@@ -13,14 +13,14 @@
 .topo { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 28px; }
 .numeros { display: grid; grid-template-columns: repeat(4, 1fr); border-block: 1px solid var(--linha); margin-bottom: 44px; }
 .numeros div { padding: 22px 20px; border-left: 1px solid var(--linha); color: var(--tinta-suave); } .numeros div:first-child { border: 0; padding-left: 0; }
-.numeros b { display: block; font: 480 2.1rem/1.1 var(--fonte-display); color: var(--mata); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+.numeros b { display: block; font: 560 2.1rem/1.1 var(--fonte); color: var(--mata); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
 .lado-a-lado { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; } .lado-a-lado h2 { font-size: 1.4rem; margin-bottom: 10px; }
 .lista { list-style: none; margin: 0; padding: 0; } .lista li { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--linha); } .lista li > :last-child { margin-left: auto; font-variant-numeric: tabular-nums; }
 .mini { width: 44px; height: 54px; object-fit: cover; border-radius: 3px; filter: var(--foto); flex: none; background: var(--fundo-alt); }
 .zero { color: var(--alerta); font-weight: 600; }
 /* quadro de pedidos */
 .quadro { display: grid; grid-template-columns: repeat(4, minmax(220px, 1fr)); gap: 14px; overflow-x: auto; align-items: start; padding-bottom: 12px; }
-.coluna { background: var(--fundo-alt); border-radius: 6px; padding: 14px 10px; min-height: 320px; } .coluna h2 { font: 560 1rem/1.4 var(--fonte-corpo); letter-spacing: 0; padding: 0 6px 12px; display: flex; justify-content: space-between; }
+.coluna { background: var(--fundo-alt); border-radius: 6px; padding: 14px 10px; min-height: 320px; } .coluna h2 { font: 560 1rem/1.4 var(--fonte); letter-spacing: 0; padding: 0 6px 12px; display: flex; justify-content: space-between; }
 .coluna.alvo { outline: 2px dashed var(--acao); }
 .ficha { background: var(--painel); border: 1px solid var(--linha); border-radius: var(--raio); padding: 14px; margin-bottom: 10px; cursor: grab; font-size: .94rem; } .ficha.indo { opacity: .4; }
 .ficha header { display: flex; justify-content: space-between; font-weight: 600; font-size: 1rem; } .ficha p { margin: 6px 0; } .ficha details { color: var(--tinta-suave); } .ficha summary { cursor: pointer; padding: 6px 0; color: var(--tinta); }
@@ -30,7 +30,7 @@
 .tabela { width: 100%; border-collapse: collapse; } .tabela th { text-align: left; font-weight: 560; color: var(--tinta-suave); padding: 10px 14px 10px 0; border-bottom: 1px solid var(--campo); } .tabela td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--linha); font-variant-numeric: tabular-nums; }
 .tabela .nome { display: flex; align-items: center; gap: 14px; } .tabela small { display: block; color: var(--tinta-suave); } .tabela .oculta { opacity: .55; }
 .tabela .botao, .topo .botao { min-height: 42px; padding: 0 16px; } .busca { max-width: 320px; }
-.mensagem { padding: 20px 0; border-bottom: 1px solid var(--linha); max-width: 760px; } .mensagem h2 { font: 560 1.05rem/1.4 var(--fonte-corpo); letter-spacing: 0; } .mensagem p { white-space: pre-line; margin: 8px 0; overflow-wrap: anywhere; } .mensagem.nova h2::before { content: "Nova"; background: var(--broto); color: #16211b; border-radius: 3px; padding: 2px 8px; margin-right: 10px; font-size: .84rem; }
+.mensagem { padding: 20px 0; border-bottom: 1px solid var(--linha); max-width: 760px; } .mensagem h2 { font: 560 1.05rem/1.4 var(--fonte); letter-spacing: 0; } .mensagem p { white-space: pre-line; margin: 8px 0; overflow-wrap: anywhere; } .mensagem.nova h2::before { content: "Nova"; background: var(--broto); color: #16211b; border-radius: 3px; padding: 2px 8px; margin-right: 10px; font-size: .84rem; }
 .mensagem .linha-botoes { gap: 22px; } .link.neutro { color: var(--tinta); }
 /* editor */
 .editor { width: min(680px, 100%); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; background: var(--fundo); color: var(--tinta); } .editor::backdrop { background: rgb(8 16 11 / .5); }
